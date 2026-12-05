@@ -1,0 +1,27 @@
+# HY CyberGuard AI -- Local Agent requirements
+#
+# The core platform (scope engine, approval gates, Python AST linter,
+# http_header_tls_checker, apk zip/AXML fallback parser, nmap/zap argv
+# builders, doctor command) runs with ONLY the Python standard library.
+# Nothing below is required to install the tool and start using it.
+#
+# Everything here is OPTIONAL and upgrades one specific adapter from
+# TOOL_UNAVAILABLE/fallback to its fullest real capability. Install only
+# what you need. Each import is wrapped in try/except ImportError in the
+# code, so the app runs fine with zero of these installed.
+
+# Android static analysis (Tier 1 -- most accurate manifest/permission parsing)
+androguard>=3.4.0 ; python_version >= "3.8"
+
+# API security: OpenAPI/Swagger YAML spec parsing (Tier 1 -- full-fidelity).
+# Without this, adapters/openapi_parser.py falls back automatically to a
+# small, stdlib-only YAML SUBSET reader that covers the vast majority of
+# real-world specs. JSON specs and Postman collections never need this.
+pyyaml>=6.0 ; python_version >= "3.8"
+
+# Convenience for any custom scripting against ZAP's API (not required for
+# the baseline CLI integration, which only needs zap-baseline.py on PATH)
+# python-owasp-zap-v2.4>=0.0.21
+
+# Testing
+pytest>=7.0.0
